@@ -13,7 +13,7 @@ import {
 import {BRAND_CONFIG} from '../config/brand';
 import {useBooking} from '../context/BookingContext';
 import {GalleryItem, Service, ServiceCategory} from '../types/booking';
-import {buildWhatsAppUrl, formatPEN} from '../utils/limaTime';
+import {buildWhatsAppUrl, formatDurationES, formatPEN} from '../utils/limaTime';
 import {BrushTitle} from './BrandMotifs';
 
 interface HomePortalProps {
@@ -24,39 +24,39 @@ interface HomePortalProps {
 }
 
 const OCCASION_TILES: {
-  id: ServiceCategory;
+  id: ServiceCategory | 'all';
   title: string;
   subtitle: string;
   icon: React.ReactNode;
   image: string;
 }[] = [
   {
-    id: 'promocion',
-    title: 'Promoción',
-    subtitle: 'Looks juveniles & glow',
+    id: 'eventos',
+    title: 'Maquillaje Social',
+    subtitle: 'S/ 50 · Eventos y fiestas',
+    icon: <Star className="w-4 h-4 text-[#C9A24B]" />,
+    image: BRAND_CONFIG.assets.socialEvening,
+  },
+  {
+    id: 'artistico',
+    title: 'Maquillaje Artístico',
+    subtitle: 'S/ 60 · Creativo y temática',
     icon: <Sparkles className="w-4 h-4 text-[#C9A24B]" />,
     image: BRAND_CONFIG.assets.heroProm,
   },
   {
-    id: 'quinceaneras',
-    title: 'Quinceañeras',
-    subtitle: 'Dulce & radiante',
-    icon: <Crown className="w-4 h-4 text-[#C9A24B]" />,
-    image: BRAND_CONFIG.assets.quinceanera,
-  },
-  {
     id: 'novias',
-    title: 'Novias',
-    subtitle: 'Bridal HD blindado',
+    title: 'Maquillaje de Novia',
+    subtitle: 'S/ 70 · Radiante y duradero',
     icon: <Gem className="w-4 h-4 text-[#C9A24B]" />,
     image: BRAND_CONFIG.assets.bridalGlam,
   },
   {
-    id: 'eventos',
-    title: 'Eventos & Peinado',
-    subtitle: 'Social & ondas glam',
-    icon: <Star className="w-4 h-4 text-[#C9A24B]" />,
-    image: BRAND_CONFIG.assets.socialEvening,
+    id: 'all',
+    title: 'Promoción & XV',
+    subtitle: 'Ver todos los servicios',
+    icon: <Crown className="w-4 h-4 text-[#C9A24B]" />,
+    image: BRAND_CONFIG.assets.quinceanera,
   },
 ];
 
@@ -245,9 +245,9 @@ export const HomePortal: React.FC<HomePortalProps> = ({
                   </h3>
                   <div className="mt-1 flex items-center gap-2 text-xs text-[#6D1B3B]/70 tabular-nums">
                     <Clock className="w-3.5 h-3.5 text-[#C9A24B]" />
-                    <span>{srv.durationMinutes} min</span>
+                    <span>{formatDurationES(srv.durationMinutes)}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{formatPEN(srv.pricePen)}</span>
+                    <span className="font-semibold text-[#C2185B]">{formatPEN(srv.pricePen)}</span>
                   </div>
                   <p className="mt-2 text-xs text-[#6D1B3B]/80 line-clamp-2 leading-relaxed">
                     {srv.description}

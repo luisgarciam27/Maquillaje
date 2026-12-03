@@ -1,9 +1,9 @@
 export type ServiceCategory =
-  | 'promocion'
-  | 'quinceaneras'
-  | 'novias'
   | 'eventos'
-  | 'peinado';
+  | 'artistico'
+  | 'novias'
+  | 'promocion'
+  | 'quinceaneras';
 
 export type AppointmentStatus =
   | 'pendiente'

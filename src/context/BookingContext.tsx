@@ -27,7 +27,7 @@ import {
   timeToMinutes,
 } from '../utils/limaTime';
 
-const STORAGE_KEY = 'glam_peru_pwa_store_v1';
+const STORAGE_KEY = 'fernanda_pwa_store_v2';
 
 interface StoredState {
   services: Service[];
@@ -86,6 +86,7 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 
 function loadLocalStore(): StoredState {
   try {
+    localStorage.removeItem('glam_peru_pwa_store_v1');
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as StoredState;
@@ -107,6 +108,18 @@ function loadLocalStore(): StoredState {
             '999 888 777',
             '994 982 211'
           );
+        }
+        if (
+          parsed.services.some(
+            (s) => s.id === 'srv-peinado' || s.id === 'srv-combo'
+          )
+        ) {
+          parsed.services = INITIAL_SERVICES;
+          parsed.gallery = INITIAL_GALLERY;
+          parsed.appointments = createInitialAppointments();
+          if (parsed.settings.depositAmountPen === 40) {
+            parsed.settings.depositAmountPen = INITIAL_SETTINGS.depositAmountPen;
+          }
         }
         return parsed;
       }

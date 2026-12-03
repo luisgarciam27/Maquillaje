@@ -94,7 +94,6 @@ const IMAGE_PRESETS = [
   {label: 'Novia Soft Glam', url: BRAND_CONFIG.assets.bridalGlam},
   {label: 'Quinceañera Princesa', url: BRAND_CONFIG.assets.quinceanera},
   {label: 'Social Noche', url: BRAND_CONFIG.assets.socialEvening},
-  {label: 'Peinado Ondas', url: BRAND_CONFIG.assets.hairstyleWaves},
   {label: 'Estudio & Brochas', url: BRAND_CONFIG.assets.vanityStudio},
 ];
 
@@ -1609,11 +1608,11 @@ export const AdminPanel: React.FC<{onExitAdmin: () => void}> = ({
                 }
                 className="min-h-[44px] px-2 rounded-xl border border-[#F8C8DC] text-xs"
               >
+                <option value="eventos">Social</option>
+                <option value="artistico">Artístico</option>
+                <option value="novias">Novias</option>
                 <option value="promocion">Promoción</option>
                 <option value="quinceaneras">Quinceañeras</option>
-                <option value="novias">Novias</option>
-                <option value="eventos">Social</option>
-                <option value="peinado">Peinado</option>
               </select>
               <input
                 type="number"

@@ -103,6 +103,17 @@ export function formatPEN(amount: number): string {
   return `S/ ${Number(amount).toFixed(0)}`;
 }
 
+/** Formatea duración en minutos de forma natural (ej. "1 hora", "1 h 30 min", "2 horas") */
+export function formatDurationES(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hrs = Math.floor(minutes / 60);
+  const rem = minutes % 60;
+  if (rem === 0) {
+    return hrs === 1 ? '1 hora' : `${hrs} horas`;
+  }
+  return `${hrs} h ${rem} min`;
+}
+
 /** Valida número de WhatsApp peruano (9 dígitos, empieza con 9) */
 export function normalizePeruvianWhatsApp(input: string): string {
   const digits = input.replace(/\D/g, '');

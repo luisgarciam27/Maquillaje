@@ -10,7 +10,7 @@ create table if not exists public.services (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   description text not null default '',
-  category text not null check (category in ('promocion', 'novias', 'quinceaneras', 'eventos', 'peinado')),
+  category text not null check (category in ('eventos', 'artistico', 'novias', 'promocion', 'quinceaneras')),
   duration_minutes integer not null check (duration_minutes > 0),
   price_pen numeric(10, 2) not null check (price_pen >= 0),
   image_url text,
@@ -67,7 +67,7 @@ create table if not exists public.settings (
   admin_pin text not null default '2026',
   buffer_minutes integer not null default 15,
   deposit_enabled boolean not null default true,
-  deposit_amount_pen numeric(10, 2) not null default 40,
+  deposit_amount_pen numeric(10, 2) not null default 20,
   deposit_instructions text not null default 'Yape / Plin al 994 982 211 a nombre de Fernanda. Envía tu constancia por WhatsApp para confirmar tu cupo.',
   weekly_schedule jsonb not null default '{
     "mon": {"enabled": true, "open": "09:00", "close": "20:00"},
@@ -139,9 +139,6 @@ insert into public.settings (id) values (1) on conflict (id) do nothing;
 
 insert into public.services (name, description, category, duration_minutes, price_pen, featured, sort_order)
 values
-  ('Maquillaje de promoción', 'Look elegante, luminoso y juvenil pensado para resistir toda tu fiesta de graduación, fotos y pista de baile.', 'promocion', 90, 120.00, true, 1),
-  ('Maquillaje social', 'Acabado sofisticado y duradero ideal para invitadas de bodas, cenas, cócteles y celebraciones especiales.', 'eventos', 60, 80.00, false, 2),
-  ('Maquillaje de novia', 'Preparación intensiva de piel, técnica blindada de alta definición y diseño personalizado para brillar en tu gran día.', 'novias', 120, 250.00, true, 3),
-  ('Peinado', 'Ondas Hollywood, recogidos románticos, semirecogidos con trenzas o sleek bun con fijación profesional.', 'peinado', 60, 70.00, false, 4),
-  ('Combo maquillaje + peinado', 'La experiencia completa para promoción, quinceañera o evento. Incluye pestañas de mink y preparación de cabello.', 'promocion', 150, 170.00, true, 5),
-  ('Prueba de maquillaje', 'Sesión previa de asesoría de colorimetría y diseño completo del look para novias y quinceañeras.', 'novias', 60, 60.00, false, 6);
+  ('Maquillaje social', 'Acabado elegante, luminoso y duradero ideal para invitadas de bodas, fiestas de promoción, quinceañeras, cenas y eventos especiales.', 'eventos', 60, 50.00, true, 1),
+  ('Maquillaje artístico', 'Diseño creativo y expresivo con pigmentos intensos, destellos, pedrería o caracterización profesional para sesiones, shows y temáticas.', 'artistico', 90, 60.00, true, 2),
+  ('Maquillaje de novia', 'Preparación intensiva de piel, técnica blindada de alta definición resistente a lágrimas y flashes HD para brillar en tu gran día.', 'novias', 120, 70.00, true, 3);

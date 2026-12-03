@@ -1,7 +1,7 @@
 import React from 'react';
 import {Clock, Sparkles, X, CalendarHeart} from 'lucide-react';
 import {GalleryItem, Service} from '../types/booking';
-import {formatPEN} from '../utils/limaTime';
+import {formatDurationES, formatPEN} from '../utils/limaTime';
 
 interface LookDetailSheetProps {
   service: Service | null;
@@ -69,7 +69,7 @@ export const LookDetailSheet: React.FC<LookDetailSheetProps> = ({
             <div className="flex items-center gap-4 text-sm text-[#6D1B3B] tabular-nums pb-3 border-b border-[#F8C8DC]">
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <Clock className="w-4 h-4 text-[#C9A24B]" />
-                Duración: {service.durationMinutes} min
+                Duración: {formatDurationES(service.durationMinutes)}
               </span>
               <span aria-hidden="true">·</span>
               <span className="font-bold text-[#C2185B] text-base">

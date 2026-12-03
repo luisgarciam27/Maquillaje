@@ -17,6 +17,7 @@ import {Appointment, AppointmentLocation} from '../types/booking';
 import {
   calculateAvailableSlots,
   formatDateES,
+  formatDurationES,
   formatPEN,
   formatTime12h,
   getLimaTodayISO,
@@ -301,7 +302,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                         {srv.name}
                       </p>
                       <p className="text-xs text-[#6D1B3B]/75 mt-1 tabular-nums">
-                        {srv.durationMinutes} min ·{' '}
+                        {formatDurationES(srv.durationMinutes)} ·{' '}
                         <strong className="text-[#C2185B]">
                           {formatPEN(srv.pricePen)}
                         </strong>
@@ -324,7 +325,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             {selectedServices.length > 0 && (
               <div className="rounded-2xl bg-[#FDE7F0]/70 px-4 py-3 flex items-center justify-between text-xs sm:text-sm text-[#6D1B3B] tabular-nums">
                 <span>
-                  Duración total: <strong>{totalDuration} min</strong>
+                  Duración total: <strong>{formatDurationES(totalDuration)}</strong>
                 </span>
                 <span>
                   Subtotal: <strong className="text-[#C2185B]">{formatPEN(totalPrice)}</strong>
@@ -416,7 +417,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               </span>
               <span className="inline-flex items-center gap-1.5 tabular-nums">
                 <Clock className="w-4 h-4 text-[#C9A24B]" />
-                Duración: {totalDuration} min
+                Duración: {formatDurationES(totalDuration)}
               </span>
             </div>
 
@@ -587,7 +588,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               <div className="flex justify-between gap-4 border-b border-[#F8C8DC] pb-2.5 tabular-nums">
                 <span className="text-[#6D1B3B]/75">Hora y duración</span>
                 <span className="font-semibold">
-                  {formatTime12h(selectedTime)} ({totalDuration} min)
+                  {formatTime12h(selectedTime)} ({formatDurationES(totalDuration)})
                 </span>
               </div>
               <div className="flex justify-between gap-4 border-b border-[#F8C8DC] pb-2.5">

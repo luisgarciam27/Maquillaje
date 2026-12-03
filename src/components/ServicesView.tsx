@@ -2,7 +2,7 @@ import React, {useMemo, useState} from 'react';
 import {Check, Clock, Plus, Sparkles, ArrowRight} from 'lucide-react';
 import {useBooking} from '../context/BookingContext';
 import {Service, ServiceCategory} from '../types/booking';
-import {formatPEN} from '../utils/limaTime';
+import {formatDurationES, formatPEN} from '../utils/limaTime';
 import {BrushTitle} from './BrandMotifs';
 
 interface ServicesViewProps {
@@ -13,11 +13,9 @@ interface ServicesViewProps {
 
 const CATEGORIES: {key: ServiceCategory | 'all'; label: string}[] = [
   {key: 'all', label: 'Todos'},
-  {key: 'promocion', label: 'Promoción'},
-  {key: 'quinceaneras', label: 'Quinceañeras'},
-  {key: 'novias', label: 'Novias'},
-  {key: 'eventos', label: 'Social'},
-  {key: 'peinado', label: 'Peinado'},
+  {key: 'eventos', label: 'Social (S/ 50)'},
+  {key: 'artistico', label: 'Artístico (S/ 60)'},
+  {key: 'novias', label: 'Novias (S/ 70)'},
 ];
 
 export const ServicesView: React.FC<ServicesViewProps> = ({
@@ -122,7 +120,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
                       <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
                         <span className="text-xs font-medium inline-flex items-center gap-1 text-[#F8C8DC] tabular-nums">
                           <Clock className="w-3.5 h-3.5 text-[#E5C573]" />
-                          {srv.durationMinutes} min
+                          {formatDurationES(srv.durationMinutes)}
                         </span>
                         <span className="text-base font-bold tabular-nums">
                           {formatPEN(srv.pricePen)}
@@ -185,7 +183,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
               <p className="text-xs text-[#F8C8DC]">
                 {selectedSummary.count}{' '}
                 {selectedSummary.count === 1 ? 'servicio' : 'servicios'} ·{' '}
-                {selectedSummary.duration} min
+                {formatDurationES(selectedSummary.duration)}
               </p>
               <p className="text-base font-bold text-white">
                 Total: {formatPEN(selectedSummary.price)}
