@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE7F0"/>
+      <stop offset="60%" stop-color="#F8C8DC"/>
+      <stop offset="100%" stop-color="#D81B60"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="100" y1="90" x2="412" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5DE9B"/>
+      <stop offset="50%" stop-color="#C9A24B"/>
+      <stop offset="100%" stop-color="#9A7220"/>
+    </linearGradient>
+    <linearGradient id="wineGrad" x1="160" y1="150" x2="360" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D81B60"/>
+      <stop offset="55%" stop-color="#C2185B"/>
+      <stop offset="100%" stop-color="#6D1B3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)"/>
+  <circle cx="256" cy="256" r="196" fill="#FFFDFB" stroke="url(#goldGrad)" stroke-width="12"/>
+  <circle cx="256" cy="256" r="176" stroke="url(#goldGrad)" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="10 12"/>
+  <!-- Destello corona -->
+  <path d="M256 96L266 126L296 136L266 146L256 176L246 146L216 136L246 126L256 96Z" fill="url(#goldGrad)"/>
+  <circle cx="196" cy="132" r="5" fill="#C2185B" fill-opacity="0.45"/>
+  <circle cx="316" cy="132" r="5" fill="#C2185B" fill-opacity="0.45"/>
+  <!-- Pétalos laterales -->
+  <path d="M108 274C116 336 168 386 236 402C190 370 156 324 138 268C130 246 112 252 108 274Z" fill="#F8C8DC"/>
+  <path d="M404 274C396 336 344 386 276 402C322 370 356 324 374 268C382 246 400 252 404 274Z" fill="#F8C8DC"/>
+  <path d="M126 280C140 340 184 386 250 406" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M386 280C372 340 328 386 262 406" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Monograma V -->
+  <path d="M162 184C180 175 200 184 210 210L255 326L304 206C313 186 330 177 348 184C334 195 324 210 314 234L260 360C256 369 245 369 241 360L181 218C174 202 169 192 162 184Z" fill="url(#wineGrad)"/>
+  <path d="M264 332L324 206" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"/>
+</svg>

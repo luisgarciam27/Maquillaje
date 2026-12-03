@@ -1,0 +1,8 @@
+{
+  "name": "[NOMBRE DEL NEGOCIO] — Maquillaje Profesional",
+  "description": "Portal y agenda de citas de maquillaje profesional para fiestas de promoción, quinceañeras, novias y eventos sociales en Perú.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
