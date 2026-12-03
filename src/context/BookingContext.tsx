@@ -92,12 +92,21 @@ function loadLocalStore(): StoredState {
       if (parsed && Array.isArray(parsed.services) && parsed.settings) {
         if (
           parsed.settings.businessName === '[NOMBRE DEL NEGOCIO]' ||
-          parsed.settings.businessName === 'Atelier Rosé'
+          parsed.settings.businessName === 'Atelier Rosé' ||
+          parsed.settings.businessName === 'Valentina'
         ) {
           parsed.settings.businessName = INITIAL_SETTINGS.businessName;
           parsed.settings.depositInstructions = parsed.settings.depositInstructions
             .replace('[NOMBRE DEL NEGOCIO]', INITIAL_SETTINGS.businessName)
-            .replace('Atelier Rosé', INITIAL_SETTINGS.businessName);
+            .replace('Atelier Rosé', INITIAL_SETTINGS.businessName)
+            .replace('Valentina', INITIAL_SETTINGS.businessName);
+        }
+        if (parsed.settings.businessWhatsapp === '999888777') {
+          parsed.settings.businessWhatsapp = INITIAL_SETTINGS.businessWhatsapp;
+          parsed.settings.depositInstructions = parsed.settings.depositInstructions.replace(
+            '999 888 777',
+            '994 982 211'
+          );
         }
         return parsed;
       }

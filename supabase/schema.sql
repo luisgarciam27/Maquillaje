@@ -61,14 +61,14 @@ create index if not exists idx_appointments_status on public.appointments(status
 -- 4. Tabla de Configuración del Negocio (1 fila única)
 create table if not exists public.settings (
   id integer primary key default 1 check (id = 1),
-  business_name text not null default 'Valentina',
-  business_whatsapp text not null default '999888777',
+  business_name text not null default 'Fernanda',
+  business_whatsapp text not null default '994982211',
   studio_address text not null default 'Av. Primavera 1240, Santiago de Surco, Lima',
   admin_pin text not null default '2026',
   buffer_minutes integer not null default 15,
   deposit_enabled boolean not null default true,
   deposit_amount_pen numeric(10, 2) not null default 40,
-  deposit_instructions text not null default 'Yape / Plin al 999 888 777 a nombre de Valentina. Envía tu constancia por WhatsApp para confirmar tu cupo.',
+  deposit_instructions text not null default 'Yape / Plin al 994 982 211 a nombre de Fernanda. Envía tu constancia por WhatsApp para confirmar tu cupo.',
   weekly_schedule jsonb not null default '{
     "mon": {"enabled": true, "open": "09:00", "close": "20:00"},
     "tue": {"enabled": true, "open": "09:00", "close": "20:00"},

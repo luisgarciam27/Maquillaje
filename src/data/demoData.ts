@@ -156,7 +156,7 @@ export const INITIAL_SETTINGS: BusinessSettings = {
   depositEnabled: true,
   depositAmountPen: 40,
   depositInstructions:
-    'Puedes asegurar tu horario con un adelanto vía Yape o Plin al 999 888 777 y enviando tu constancia por WhatsApp.',
+    'Puedes asegurar tu horario con un adelanto vía Yape o Plin al 994 982 211 y enviando tu constancia por WhatsApp.',
   weeklySchedule: {
     mon: {enabled: true, open: '09:00', close: '20:00'},
     tue: {enabled: true, open: '09:00', close: '20:00'},

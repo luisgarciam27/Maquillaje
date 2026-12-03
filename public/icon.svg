@@ -28,7 +28,7 @@
   <path d="M404 274C396 336 344 386 276 402C322 370 356 324 374 268C382 246 400 252 404 274Z" fill="#F8C8DC"/>
   <path d="M126 280C140 340 184 386 250 406" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
   <path d="M386 280C372 340 328 386 262 406" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round"/>
-  <!-- Monograma V -->
-  <path d="M162 184C180 175 200 184 210 210L255 326L304 206C313 186 330 177 348 184C334 195 324 210 314 234L260 360C256 369 245 369 241 360L181 218C174 202 169 192 162 184Z" fill="url(#wineGrad)"/>
-  <path d="M264 332L324 206" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"/>
+  <!-- Monograma F de Fernanda -->
+  <path d="M204 176H328C339 176 344 185 336 196C329 205 316 208 300 208H246L235 264H296C306 264 311 273 304 282C298 290 287 292 274 292H229L215 360C212 375 199 381 186 378C175 375 173 365 177 350L209 200C211 188 202 182 191 182C185 182 190 176 204 176Z" fill="url(#wineGrad)"/>
+  <path d="M252 193H320" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.88"/>
 </svg>

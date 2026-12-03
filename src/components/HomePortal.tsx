@@ -8,11 +8,12 @@ import {
   Crown,
   Star,
   Gem,
+  MessageCircle,
 } from 'lucide-react';
 import {BRAND_CONFIG} from '../config/brand';
 import {useBooking} from '../context/BookingContext';
 import {GalleryItem, Service, ServiceCategory} from '../types/booking';
-import {formatPEN} from '../utils/limaTime';
+import {buildWhatsAppUrl, formatPEN} from '../utils/limaTime';
 import {BrushTitle} from './BrandMotifs';
 
 interface HomePortalProps {
@@ -84,13 +85,17 @@ export const HomePortal: React.FC<HomePortalProps> = ({
   onInspectService,
   onInspectGallery,
 }) => {
-  const {services, gallery} = useBooking();
+  const {services, gallery, settings} = useBooking();
   const activeServices = services.filter((s) => s.isActive);
   const featuredServices = activeServices.filter((s) => s.featured);
   const carouselServices =
     featuredServices.length > 0 ? featuredServices : activeServices;
 
   const rowRef = useRef<HTMLDivElement | null>(null);
+  const directWhatsappUrl = buildWhatsAppUrl(
+    settings.businessWhatsapp,
+    `¡Hola ${settings.businessName}! Quisiera consultar disponibilidad para maquillaje profesional.`
+  );
 
   return (
     <div className="space-y-9 pb-6">
@@ -339,13 +344,24 @@ export const HomePortal: React.FC<HomePortalProps> = ({
           <p className="text-sm font-medium text-[#6D1B3B]">
             ¿Lista para asegurar tu fecha? Los cupos de promoción se agotan rápido.
           </p>
-          <button
-            type="button"
-            onClick={() => onStartBooking()}
-            className="btn-native w-full sm:w-auto min-h-[48px] px-7 rounded-[20px] bg-[#C2185B] text-white text-sm font-semibold shadow-md hover:bg-[#AD1457] whitespace-nowrap"
-          >
-            {BRAND_CONFIG.ctaPrimary}
-          </button>
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2.5">
+            <a
+              href={directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-native w-full sm:w-auto min-h-[48px] px-5 rounded-[20px] border border-[#C9A24B]/60 bg-[#FFFDFB] text-[#6D1B3B] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#FDE7F0] whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4 text-[#C2185B]" />
+              <span>WhatsApp</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => onStartBooking()}
+              className="btn-native w-full sm:w-auto min-h-[48px] px-7 rounded-[20px] bg-[#C2185B] text-white text-sm font-semibold shadow-md hover:bg-[#AD1457] whitespace-nowrap"
+            >
+              {BRAND_CONFIG.ctaPrimary}
+            </button>
+          </div>
         </div>
       </section>
     </div>

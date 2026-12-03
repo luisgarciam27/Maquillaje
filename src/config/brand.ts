@@ -3,8 +3,8 @@
  * Modifica estas constantes para personalizar el nombre, logo, colores y PIN por defecto.
  */
 export const BRAND_CONFIG = {
-  businessName: 'Valentina',
-  shortName: 'Valentina',
+  businessName: 'Fernanda',
+  shortName: 'Fernanda',
   tagline: 'Maquillaje para tus Fiestas de Promoción',
   heroSubtitle: 'Resalta tu belleza en un momento tan especial',
   heroMotto: 'Brilla en tu gran noche',
@@ -13,7 +13,7 @@ export const BRAND_CONFIG = {
   currencySymbol: 'S/',
   timezone: 'America/Lima',
   /** Número de WhatsApp del negocio por defecto (9 dígitos Perú, sin +51) */
-  defaultWhatsapp: '999888777',
+  defaultWhatsapp: '994982211',
   /** PIN de acceso por defecto para el panel /admin */
   defaultAdminPin: '2026',
   /** Dirección referencial del estudio en Perú */

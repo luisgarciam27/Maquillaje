@@ -21,8 +21,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'Valentina — Maquillaje Profesional',
-          short_name: 'Valentina',
+          name: 'Fernanda — Maquillaje Profesional',
+          short_name: 'Fernanda',
           description:
             'Reserva tu cita de maquillaje profesional para fiestas de promoción, quinceañeras, novias y eventos.',
           theme_color: '#C2185B',
